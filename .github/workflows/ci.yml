@@ -1,0 +1,50 @@
+name: Digital Twin CI
+
+on:
+  pull_request:
+    branches: [ develop, main ]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: 1234
+          MYSQL_DATABASE: maven_data
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install uv
+        run: pip install uv
+
+      - name: Setup venv & dependencies
+        run: |
+          uv venv .venv
+          . .venv/bin/activate
+          uv sync
+
+      - name: Run schema validation
+        run: |
+          mysql -h 127.0.0.1 -u root -proot maven_fuzzy_twin < sql/schema/01_tables.sql
+
+      - name: Run tests
+        run: |
+          . .venv/bin/activate
+          pytest

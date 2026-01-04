@@ -1,0 +1,35 @@
+[project]
+name = "cognitive-digital-twin"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "black>=25.12.0",
+    "faiss-cpu>=1.13.2",
+    "fastapi>=0.128.0",
+    "flask>=3.1.2",
+    "isort>=7.0.0",
+    "langchain>=1.2.0",
+    "langgraph>=1.0.5",
+    "mlflow>=3.8.1",
+    "mypy>=1.19.1",
+    "numpy>=2.4.0",
+    "openai>=2.14.0",
+    "pandas>=2.3.3",
+    "prophet>=1.2.1",
+    "pymysql>=1.1.2",
+    "pytest>=9.0.2",
+    "python-dotenv>=1.2.1",
+    "pyyaml>=6.0.3",
+    "redis>=7.1.0",
+    "scikit-learn>=1.8.0",
+    "sqlalchemy>=2.0.45",
+    "statsmodels>=0.14.6",
+    "uvicorn>=0.40.0",
+]
+[tool.black]
+line-length = 88
+
+[tool.isort]
+profile = "black"
